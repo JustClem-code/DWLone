@@ -1,12 +1,13 @@
 <template>
-  <div class="relative w-screen min-h-[3rem] mx-auto block max-w-2xl text-gray-200 dark:text-gray-500">
+  <div class="relative w-full min-w-[50vw] min-h-[3rem] mx-auto block max-w-2xl text-gray-200 dark:text-gray-500">
 
     <div class="absolute z-20 mx-auto w-full overflow-hidden shadow-xl bg-white dark:bg-gray-900
       outline outline-offset-2 outline-gray-300 dark:outline-gray-700/90 hover:outline-gray-500
       rounded-lg shadow-xs dark:shadow-none transition-all">
       <div>
         <div class="grid grid-cols-[repeat(1,minmax(0,1fr))]">
-          <input id="searchInput" ref="commandInput" :value="modelValue" @input="onInput" type="text" autofocus placeholder="Search..."
+          <input id="searchInput" ref="commandInput" :value="modelValue" @input="onInput" type="text" autofocus
+            placeholder="Search..."
             class="col-start-1 row-start-1 h-12 w-full pr-4 pl-11 outline-none text-base bg-white/40 dark:bg-gray-800/50"
             role="combobox" aria-autocomplete="list" autocomplete="off" aria-controls="command-items-1"
             :aria-activedescendant="activeItemId" @focus="isFocused = true" @blur="handleBlur" @keydown="onKeydown" />
@@ -23,18 +24,16 @@
             <!-- Title -->
             <!-- <h2 class="px-2 font-semibold text-sm">Projects</h2> -->
 
-            <div v-for="(item, index) in items" :key="item.id" class="px-2 mt-2 text-sm text-gray-900 dark:text-gray-200"
+            <div v-for="(item, index) in items" :key="item.id"
+              class="px-2 mt-2 text-sm text-gray-900 dark:text-gray-200"
               :class="{ [itemColorClass(item)]: activeIndex === index }" @mouseenter="onMouseEnter(index)" role="option"
               tabindex="-1" :aria-selected="activeIndex === index">
               <button type="button" @click="onClickItem(item)" :data-type="item.type"
                 class="flex items-center w-full cursor-default px-1 py-2 select-none rounded-md"
                 :id="`item-${item.id}`">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon"
-                  aria-hidden="true" class="size-6">
-                  <path
-                    d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z"
-                    stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
+
+                <DocumentIcon title="document" />
+
                 <span class="ml-3 text-ellipsis whitespace-nowrap overflow-hidden">
                   {{ item.label }}
                 </span>
@@ -52,6 +51,7 @@
 <script setup>
 import { ref, computed, nextTick, watch } from 'vue'
 import SearchIcon from '../Icons/SearchIcon.vue'
+import DocumentIcon from '../Icons/DocumentIcon.vue';
 
 const emit = defineEmits(['click', 'update:modelValue', 'search'])
 

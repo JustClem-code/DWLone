@@ -42,21 +42,8 @@
 
 // TailWind plus n'est plus accessible => https://headlessui.com
 
-// revoir les exports et import de function js
-
-// Revoir le updateDasboard ppour mettre à jour seulment les données nécessaires et faire les update en filtrant
-// Revoir les mises à jour des dashboard pour éviter de recharger toutes les données à chaque fois (ex: updateListElements)
-
-
-
-// la searchbar en mode lightmode n'est pas bien aligner avec les contours
-
 // dans le proccessSetting -> gérer les groupPostcodes, l'ouverture des allée et la gestion du snake path
 
-// -> attribuer un groupPostCode à une allée qui peut être ouverte
-
-
-// Remplacer le code svg dans SearchComponent par un component
 
 // Afficher le plan des stagging avec les emplacements occupés
 
