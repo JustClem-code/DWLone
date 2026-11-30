@@ -18,6 +18,8 @@
       <SearchComponent :items="filteredBagsItems" v-model="searchQuery" @click="val => setCurrentBag(val)">
       </SearchComponent>
 
+      <SwitchInput v-model="enabledSettings" label="Show enabled locations settings" class="mt-4" />
+
       <div v-if="locations" class="divide-y divide-gray-200 dark:divide-gray-700/90">
         <div v-for="(groupe, indexGroup) in locations" :key="indexGroup" class="grid grid-cols-6 gap-1 sm:gap-4 py-8">
 
@@ -48,6 +50,7 @@ import DialogComponentSlot from '../UI/Modals/DialogComponentSlot.vue';
 import InformationComponent from '../UI/Modals/InformationComponent.vue';
 import StatsHeader from './StatsHeader.vue';
 import SearchComponent from '../UI/Modals/SearchComponent.vue';
+import SwitchInput from '../UI/Buttons/SwitchInput.vue';
 
 const { formatInt, getColor } = useLogic()
 
@@ -59,6 +62,8 @@ const infoDialogRef = ref(null)
 const sidePanelRef = ref(null)
 
 const searchQuery = ref('')
+
+const enabledSettings = ref(false)
 
 const setCurrentBag = (bag) => {
   if (!bag) {
@@ -185,5 +190,13 @@ const bagColorClass = computed(() => {
   },
   { immediate: true, deep: true }
 ) */
+
+watch(
+  () => locations.value,
+  (val) => {
+    console.log('location watch:', val)
+  },
+  { immediate: true, deep: true }
+)
 
 </script>

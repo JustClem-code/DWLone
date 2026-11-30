@@ -31,6 +31,7 @@ class LocationArrayTransformerService
       'id' => $location->getId(),
       'name' => $location->getName(),
       'bag' => $location->getBag() ? $this->bagArrayTransformer->toArray($location->getBag()) : null,
+      'enabled' => $location->getAisle()->isEnabled(),
     ];
   }
 
