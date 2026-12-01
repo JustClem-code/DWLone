@@ -44,6 +44,8 @@
 
 // dans le proccessSetting -> gérer les groupPostcodes, l'ouverture des allée et la gestion du snake path
 
+// Finir la gestion d'ouverture des allées -> interdire si le process est commencé
+
 
 // Afficher le plan des stagging avec les emplacements occupés
 

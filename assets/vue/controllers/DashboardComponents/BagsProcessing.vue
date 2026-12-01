@@ -23,9 +23,10 @@
       <div v-if="locations" class="divide-y divide-gray-200 dark:divide-gray-700/90">
         <div v-for="(groupe, indexGroup) in locations" :key="indexGroup" class="grid grid-cols-6 gap-1 sm:gap-4 py-8">
 
-          <HorizontalLinkButton v-for="location in groupe" :key="location.id" @click="setCurrentBag(location.bag)"
-            :title="location.name"
-            :focused="location.bag?.packages?.length > 0 ? bagColorClass(location.bag?.name, true) : 'text-gray-200 dark:text-gray-700/90'" />
+          <HorizontalLinkButton v-for="location in groupe" :key="location.id"
+            @click="enabledSettings ? toggleEnabledAisle(location.aisleId) : setCurrentBag(location.bag)"
+            :title="location.name" :focused="focusedLocation(location)"
+            :class="!location.enabled ? 'opacity-50' : ''" />
 
         </div>
       </div>
@@ -71,6 +72,15 @@ const setCurrentBag = (bag) => {
   }
   currentBag.value = bag;
   infoDialogRef.value?.openDialog()
+}
+
+const toggleEnabledAisle = (aisleId) => {
+  /* const aisle = locations.value.flat().find(loc => loc.aisleId === aisleId)?.aisle
+  if (aisle) {
+    aisle.enabled = !aisle.enabled
+  } */
+
+  console.log(`toggleEnabledAisle: ${aisleId}`)
 }
 
 const numberOfBags = computed(() =>
@@ -183,6 +193,17 @@ const bagColorClass = computed(() => {
   }
 })
 
+const focusedLocation = (location) => {
+  if (enabledSettings.value) {
+    return location.enabled ? 'text-gray-800 dark:text-gray-400 outline outline-green-700' : 'text-gray-400 dark:text-gray-700/90 outline outline-red-700'
+  } else {
+    if (location.bag?.packages?.length > 0) {
+      return bagColorClass.value(location.bag?.name, true)
+    }
+    return 'text-gray-200 dark:text-gray-700/90'
+  }
+}
+
 /* watch(
   () => searchQuery.value,
   (val) => {
@@ -195,6 +216,13 @@ watch(
   () => locations.value,
   (val) => {
     console.log('location watch:', val)
+  },
+  { immediate: true, deep: true }
+)
+watch(
+  () => enabledSettings.value,
+  (val) => {
+    console.log('enabledSettings watch:', val)
   },
   { immediate: true, deep: true }
 )
