@@ -24,7 +24,7 @@
         <div v-for="(groupe, indexGroup) in locations" :key="indexGroup" class="grid grid-cols-6 gap-1 sm:gap-4 py-8">
 
           <HorizontalLinkButton v-for="location in groupe" :key="location.id"
-            @click="enabledSettings ? toggleEnabledAisle(location.aisleId) : setCurrentBag(location.bag)"
+            @click="enabledSettings ? setCurrentAisle(location.aisleId) : setCurrentBag(location.bag)"
             :title="location.name" :focused="focusedLocation(location)"
             :class="!location.enabled ? 'opacity-50' : ''" />
 
@@ -37,11 +37,18 @@
       <InformationComponent :informations="bagInfos" />
     </DialogComponentSlot>
 
+    <DialogComponentSlot ref="confirmToggleAisleDialogRef">
+      <ConfirmationComponent question="Are you sure to toggle aisle ?" @confirm="toggleEnabledAisle"
+        @cancel="confirmToggleAisleDialogRef?.closeDialog()" />
+    </DialogComponentSlot>
+
   </div>
 </template>
 
 <script setup>
 import { ref, computed, watch } from 'vue';
+import { usePostFetch } from '../../composables/fetch.js'
+import { useNotification } from '../../composables/eventBus.js'
 import { useLogic } from '../../composables/useLogic.js'
 import { dashboardStore } from '../../composables/dashboardStore.js'
 
@@ -52,13 +59,20 @@ import InformationComponent from '../UI/Modals/InformationComponent.vue';
 import StatsHeader from './StatsHeader.vue';
 import SearchComponent from '../UI/Modals/SearchComponent.vue';
 import SwitchInput from '../UI/Buttons/SwitchInput.vue';
+import ConfirmationComponent from '../UI/Modals/ConfirmationComponent.vue';
 
 const { formatInt, getColor } = useLogic()
 
-const { locations } = dashboardStore()
+const { locations, updateDashboardData } = dashboardStore()
+
+const { notifier } = useNotification()
+
+const globalLoading = ref(false)
 
 const currentBag = ref(null)
+const currentAisleId = ref(null)
 const infoDialogRef = ref(null)
+const confirmToggleAisleDialogRef = ref(null)
 
 const sidePanelRef = ref(null)
 
@@ -74,13 +88,33 @@ const setCurrentBag = (bag) => {
   infoDialogRef.value?.openDialog()
 }
 
-const toggleEnabledAisle = (aisleId) => {
-  /* const aisle = locations.value.flat().find(loc => loc.aisleId === aisleId)?.aisle
-  if (aisle) {
-    aisle.enabled = !aisle.enabled
-  } */
+const setCurrentAisle = (aisleId) => {
+  if (!aisleId) {
+    return
+  }
+  currentAisleId.value = aisleId;
+  confirmToggleAisleDialogRef.value?.openDialog()
+}
 
-  console.log(`toggleEnabledAisle: ${aisleId}`)
+const toggleEnabledAisle = async () => {
+
+  globalLoading.value = true
+
+  const { data, error } = await usePostFetch(`/toggleaisle/${currentAisleId.value}`)
+
+  if (error.value) {
+    notifier('error', 'Toggle aisle', 'An error occurred')
+    return
+  }
+
+  if (data.value) {
+    updateDashboardData(data)
+    notifier('success', 'Toggle aisle', 'Aisle is toggled!!!')
+    globalLoading.value = false
+    confirmToggleAisleDialogRef.value?.closeDialog()
+  }
+
+  console.log(`toggleEnabledAisle: ${currentAisleId.value}`)
 }
 
 const numberOfBags = computed(() =>
@@ -195,7 +229,7 @@ const bagColorClass = computed(() => {
 
 const focusedLocation = (location) => {
   if (enabledSettings.value) {
-    return location.enabled ? 'text-gray-800 dark:text-gray-400 outline outline-green-700' : 'text-gray-400 dark:text-gray-700/90 outline outline-red-700'
+    return location.enabled ? 'text-gray-800 dark:text-gray-400 outline sm:outline-2  outline-offset sm:outline-offset-2 outline-green-700' : 'text-gray-400 dark:text-gray-700/90 outline sm:outline-2  outline-offset sm:outline-offset-2 outline-red-700'
   } else {
     if (location.bag?.packages?.length > 0) {
       return bagColorClass.value(location.bag?.name, true)

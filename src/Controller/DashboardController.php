@@ -464,6 +464,25 @@ final class DashboardController extends AbstractController
     return $this->json($this->locationArrayTransformerService->transformAllBagOriented());
   }
 
+  #[Route('/toggleaisle/{id}', name: 'toggle_aisle')]
+  public function toggleAisle(int $id): Response
+  {
+    $aisle = $this->aisleRepository->find($id);
+
+    if (!$aisle) {
+      return $this->json(['error' => 'No aisle available'], 404);
+    }
+
+    $aisle->setEnabled(!$aisle->isEnabled());
+
+    $this->entityManager->flush();
+
+    return $this->buildDashboardResponse(
+      ['impactedLocations'],
+      ['impactedLocations' => $aisle->getLocations()->toArray()]
+    );
+  }
+
   // Picking
 
   private function resetPicking(RoadPart $roadPart): void
