@@ -1,3 +1,5 @@
+import { computed } from 'vue'
+
 import { useFetch } from '../composables/fetch.js'
 import { useLogic } from '../composables/useLogic.js'
 
@@ -11,6 +13,10 @@ const { data: allRoadParts, error: errorGetAllRoadParts } = useFetch('/getAllRoa
 const { updateListElement } = useLogic()
 
 export function dashboardStore() {
+
+  const processIsRunning = computed(() => {
+    return allPackagesStats.value?.packagesWithLocationNumber !== 0;
+  });
 
   const updateProcessData = (data) => {
     updateListElement(processDatas.value.allGroupPostcodes, data.value.groupPostcodes);
@@ -76,6 +82,7 @@ export function dashboardStore() {
     allPackagesStats, errorPackagesStats,
     allRoadParts, errorGetAllRoadParts,
     updateDashboardData,
-    updateProcessData
+    updateProcessData,
+    processIsRunning
   }
 }

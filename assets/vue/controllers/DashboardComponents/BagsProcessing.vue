@@ -18,13 +18,13 @@
       <SearchComponent :items="filteredBagsItems" v-model="searchQuery" @click="val => setCurrentBag(val)">
       </SearchComponent>
 
-      <SwitchInput v-model="enabledSettings" label="Show enabled locations settings" class="mt-4" />
+      <SwitchInput v-model="enabledSettings" :label="processIsRunning ? 'Only show enabled locations settings' : 'Show and ajust enabled locations settings'" class="mt-4" />
 
       <div v-if="locations" class="divide-y divide-gray-200 dark:divide-gray-700/90">
         <div v-for="(groupe, indexGroup) in locations" :key="indexGroup" class="grid grid-cols-6 gap-1 sm:gap-4 py-8">
 
           <HorizontalLinkButton v-for="location in groupe" :key="location.id"
-            @click="enabledSettings ? setCurrentAisle(location.aisleId) : setCurrentBag(location.bag)"
+            @click="enabledSettings && !processIsRunning ? setCurrentAisle(location.aisleId) : setCurrentBag(location.bag)"
             :title="location.name" :focused="focusedLocation(location)"
             :class="!location.enabled ? 'opacity-50' : ''" />
 
@@ -63,7 +63,7 @@ import ConfirmationComponent from '../UI/Modals/ConfirmationComponent.vue';
 
 const { formatInt, getColor } = useLogic()
 
-const { locations, updateDashboardData } = dashboardStore()
+const { locations, updateDashboardData, processIsRunning } = dashboardStore()
 
 const { notifier } = useNotification()
 

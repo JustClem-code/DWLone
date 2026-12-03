@@ -73,7 +73,7 @@ import SearchComponent from '../UI/Modals/SearchComponent.vue';
 
 const { notifier } = useNotification()
 const { setDraggedItem, getDraggedItem } = useDragStore();
-const { allPackagesStats, processDatas, updateProcessData  } = dashboardStore();
+const { allPackagesStats, processDatas, updateProcessData, processIsRunning } = dashboardStore();
 
 const SelectOptionRef = ref(null)
 
@@ -98,10 +98,6 @@ const allAisles = computed(() =>
 const cursorType = computed(() => {
   return isDragging.value ? 'cursor-grabbing' : 'cursor-grab'
 })
-
-const processIsRunning = computed(() => {
-  return allPackagesStats.value?.packagesWithLocationNumber !== 0;
-});
 
 /* Aisle selection */
 

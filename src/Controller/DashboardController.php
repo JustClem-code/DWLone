@@ -473,6 +473,10 @@ final class DashboardController extends AbstractController
       return $this->json(['error' => 'No aisle available'], 404);
     }
 
+    if ($this->processIsRunning()) {
+      return $this->json(['error' => 'Process is running. Please wait.'], 404);
+    }
+
     $aisle->setEnabled(!$aisle->isEnabled());
 
     $this->entityManager->flush();
