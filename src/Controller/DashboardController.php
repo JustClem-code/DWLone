@@ -155,7 +155,7 @@ final class DashboardController extends AbstractController
 
     $aisle = $this->findOrNull($this->aisleRepository, $id);
 
-    if (!$aisle) {
+    if (!$aisle || !$aisle->isEnabled()) {
       return $this->json(['error' => 'No aisle available'], 404);
     }
 

@@ -73,7 +73,7 @@ import SearchComponent from '../UI/Modals/SearchComponent.vue';
 
 const { notifier } = useNotification()
 const { setDraggedItem, getDraggedItem } = useDragStore();
-const { allPackagesStats, processDatas, updateProcessData, processIsRunning } = dashboardStore();
+const { processDatas, updateProcessData, processIsRunning } = dashboardStore();
 
 const SelectOptionRef = ref(null)
 
@@ -115,10 +115,10 @@ const closeAisleSelectionDialog = () => {
 const allAislesItems = computed(() => {
   return allAisles.value
     ? allAisles.value
-      .filter(aisle => !aisle.hasGroupPostcodes && aisle.enabled)
       .map(aisle => ({
         label: aisle.name,
-        color: aisle.enabled ? 'bg-green-500' : 'bg-gray-500',
+        disabled: !aisle.enabled,
+        color:  !aisle.enabled ? 'bg-gray-500' : aisle.hasGroupPostcodes ? 'bg-blue-500' : 'bg-green-500',
         ...aisle
       }))
     : []
@@ -140,7 +140,7 @@ const filteredAllAislesItems = computed(() => {
 })
 
 const setAisle = async (aisle, group) => {
-  if (!aisle) {
+  if (!aisle || !aisle.enabled) {
     return
   }
 
@@ -254,7 +254,7 @@ const movePostCode = async (postCodes, group) => {
   }
 }
 
-/* watch(
+watch(
   () => allGroupPostcodes.value,
   (val) => {
     console.log('allGroupPostcodes watch:', val);
@@ -268,7 +268,7 @@ watch(
     console.log('allAisles watch:', val);
   },
   { immediate: true, deep: true }
-); */
+);
 
 </script>
 

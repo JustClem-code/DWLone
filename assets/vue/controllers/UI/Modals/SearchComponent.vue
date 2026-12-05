@@ -28,7 +28,7 @@
               class="px-2 mt-2 text-sm text-gray-900 dark:text-gray-200"
               :class="{ [itemColorClass(item)]: activeIndex === index }" @mouseenter="onMouseEnter(index)" role="option"
               tabindex="-1" :aria-selected="activeIndex === index">
-              <button type="button" @click="onClickItem(item)" :data-type="item.type"
+              <button type="button" @click="onClickItem(item)" :data-type="item.type" :disabled="item.disabled"
                 class="flex items-center w-full cursor-default px-1 py-2 select-none rounded-md"
                 :id="`item-${item.id}`">
 

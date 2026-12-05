@@ -33,7 +33,7 @@ class SetPackageLocationService
         $groupPostcode = $this->packageRepository->findGroupPostcodes($package);
         $aisle = $groupPostcode->getAisle();
 
-        if (!$aisle) {
+        if (!$aisle || !$aisle->isEnabled()) {
           $aisle = $this->aisleRepository->findByRandomAisleWithoutGroupPostcode();
           $groupPostcode->setAisle($aisle);
         }
