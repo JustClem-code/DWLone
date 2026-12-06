@@ -16,7 +16,7 @@
             <div class="flex justify-between">
               <h3 class="text-sm font-semibold">{{ group?.name || 'Group name' }}</h3>
               <div>
-                <BaseButton :title="group?.aisle || 'Aisle name'" styleColor="empty" size="sm"
+                <BaseButton :title="group?.aisle || 'Aisle name'" :styleColor="!group?.aisleIsEnabled ? 'warning' : 'empty'" size="sm"
                   :isDisabled="!group.aisle" @click="openAisleSelectionDialog(group)" />
               </div>
 

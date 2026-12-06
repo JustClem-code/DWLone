@@ -30,6 +30,7 @@ class GroupPostcodesRepository extends ServiceEntityRepository
             'name' => $groupPostcodes->getName(),
             'postcodes' => $this->transFormEntities($groupPostcodes->getPostcodes(), [$this->postcodesRepository, 'toArray']),
             'aisle' => $groupPostcodes->getAisle()?->getName(),
+            'aisleIsEnabled' => $groupPostcodes->getAisle()?->isEnabled(),
         ];
     }
 

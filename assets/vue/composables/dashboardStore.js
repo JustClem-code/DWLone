@@ -18,6 +18,12 @@ export function dashboardStore() {
     return allPackagesStats.value?.packagesWithLocationNumber !== 0;
   });
 
+  const someGroupHasDisabledAisle = computed(() => {
+    return processDatas.value?.allGroupPostcodes?.some(group => {
+      return group.aisleIsEnabled === false;
+    });
+  });
+
   const updateProcessData = (data) => {
     updateListElement(processDatas.value.allGroupPostcodes, data.value.groupPostcodes);
     updateListElement(processDatas.value.allAisles, data.value.aisle);
@@ -83,6 +89,7 @@ export function dashboardStore() {
     allRoadParts, errorGetAllRoadParts,
     updateDashboardData,
     updateProcessData,
-    processIsRunning
+    processIsRunning,
+    someGroupHasDisabledAisle
   }
 }

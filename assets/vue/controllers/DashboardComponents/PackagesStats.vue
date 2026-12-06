@@ -5,6 +5,12 @@
 
     <SidePanel ref="sidePanelRef" title="Automating steps">
 
+      <div v-if="someGroupHasDisabledAisle" class="mb-4 p-2 bg-yellow-100 dark:bg-yellow-900/50 border-l-4 border-yellow-500 dark:border-yellow-400">
+        <p class="text-sm text-yellow-500">
+          Some groups have disabled aisles.
+        </p>
+      </div>
+
       <RadioForm :options="automaticOptions" v-model="selected" :isLoading="globalLoading"
         @submitForm="submitAutomaticForm" :sidePanelRef="sidePanelRef" />
 
@@ -22,7 +28,7 @@ import SidePanel from '../UI/SidePanel.vue';
 import StatsHeader from './StatsHeader.vue';
 import RadioForm from '../UI/RadioForm.vue';
 
-const { allPackagesStats, updateDashboardData } = dashboardStore();
+const { allPackagesStats, updateDashboardData, someGroupHasDisabledAisle } = dashboardStore();
 const { notifier } = useNotification();
 
 const STORAGE_KEY_PALLET = 'currentPallet';

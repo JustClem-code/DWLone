@@ -155,8 +155,12 @@ final class DashboardController extends AbstractController
 
     $aisle = $this->findOrNull($this->aisleRepository, $id);
 
-    if (!$aisle || !$aisle->isEnabled()) {
+    if (!$aisle) {
       return $this->json(['error' => 'No aisle available'], 404);
+    }
+
+    if (!$aisle->isEnabled()) {
+      return $this->json(['error' => 'Aisle is disabled'], 404);
     }
 
     $groupPostcodes = $this->findOrNull($this->groupPostcodesRepository, $formData);
@@ -482,7 +486,7 @@ final class DashboardController extends AbstractController
     $this->entityManager->flush();
 
     return $this->buildDashboardResponse(
-      ['impactedLocations'],
+      ['impactedLocations', 'processDatas'],
       ['impactedLocations' => $aisle->getLocations()->toArray()]
     );
   }

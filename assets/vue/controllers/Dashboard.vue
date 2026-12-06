@@ -42,8 +42,7 @@
 
 // TailWind plus n'est plus accessible => https://headlessui.com
 
-// Empècher de disabled une location qui a un postcode et mettre à jour si jamais on force (fond rouge)
-// -> mettre une alerte aussi avant le automatic induc
+// Pouvoir fermer le sidepanel avec echap
 
 // Afficher le plan des stagging avec les emplacements occupés
 
