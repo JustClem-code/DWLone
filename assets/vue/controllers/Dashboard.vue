@@ -42,11 +42,8 @@
 
 // TailWind plus n'est plus accessible => https://headlessui.com
 
-// Pouvoir fermer le sidepanel avec echap
 
 // Afficher le plan des stagging avec les emplacements occupés
-
-//  -> revoir la manière d'afficher la pairLocation le "&" est moche
 
 
 // Nettoyage de tous les console.log (oui oui)

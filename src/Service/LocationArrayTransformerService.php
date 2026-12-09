@@ -64,7 +64,7 @@ class LocationArrayTransformerService
     $letter = $matches['letter'];
     $n = (int) $matches['num'];
 
-    return sprintf('%s%d & %s%d', $letter, $n, $letter, $n + 1);
+    return sprintf('%s%d - %s%d', $letter, $n, $letter, $n + 1);
   }
 
   private function reverseOrderOfLocation(iterable $locations): array

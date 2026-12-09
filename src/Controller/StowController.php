@@ -50,7 +50,7 @@ final class StowController extends AbstractController
       return $this->json(['error' => 'Wrong bag'], 400);
     }
 
-    $package = $this->setPackageLocationService->setPackageUserStow($package);
+    ['package' => $package] = $this->setPackageLocationService->setPackageUserStow($package);
 
     return $this->json($this->packageRepository->toArray($package));
   }
