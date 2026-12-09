@@ -36,8 +36,7 @@
 </template>
 
 <script setup>
-
-import { ref } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import IconButton from './Buttons/IconButton.vue';
 import CrossIcon from './Icons/CrossIcon.vue';
 import OverlayInvisible from './OverlayInvisible.vue';
@@ -49,17 +48,41 @@ const props = defineProps({
     type: Boolean,
     default: null,
   },
-})
+});
 
-const isOpen = ref(false)
+const isOpen = ref(false);
+
+const openSidePanel = () => {
+  isOpen.value = true;
+  document.body.style.overflow = 'hidden';
+};
+
+const closeSidePanel = () => {
+  isOpen.value = false;
+  document.body.style.overflow = 'auto';
+};
 
 const toggleSidePanel = () => {
-  isOpen.value = !isOpen.value
-  isOpen.value
-    ? (document.body.style.overflow = "hidden")
-    : (document.body.style.overflow = "auto");
-}
+  isOpen.value ? closeSidePanel() : openSidePanel();
+};
 
-defineExpose({ toggleSidePanel, isOpen });
+const handleKeydown = (event) => {
+  if (event.key === 'Escape' && isOpen.value) {
+    closeSidePanel();
+  }
+};
 
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown);
+
+  if (isOpen.value) {
+    document.body.style.overflow = 'auto';
+  }
+});
+
+defineExpose({ toggleSidePanel, openSidePanel, closeSidePanel, isOpen });
 </script>
