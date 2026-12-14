@@ -42,7 +42,6 @@
 
 // TailWind plus n'est plus accessible => https://headlessui.com
 
-
 // Afficher le plan des stagging avec les emplacements occupés
 
 

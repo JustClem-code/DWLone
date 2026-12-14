@@ -26,6 +26,12 @@ class DeliveryPerson
     #[ORM\JoinColumn(nullable: false)]
     private ?DeliveryCompany $company = null;
 
+    #[ORM\OneToOne(inversedBy: 'deliveryPerson', cascade: ['persist', 'remove'])]
+    private ?DeliveryVan $DeliveryVan = null;
+
+    #[ORM\OneToOne(inversedBy: 'deliveryPerson', cascade: ['persist', 'remove'])]
+    private ?Road $road = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -75,6 +81,30 @@ class DeliveryPerson
     public function setCompany(?DeliveryCompany $company): static
     {
         $this->company = $company;
+
+        return $this;
+    }
+
+    public function getDeliveryVan(): ?DeliveryVan
+    {
+        return $this->DeliveryVan;
+    }
+
+    public function setDeliveryVan(?DeliveryVan $DeliveryVan): static
+    {
+        $this->DeliveryVan = $DeliveryVan;
+
+        return $this;
+    }
+
+    public function getRoad(): ?Road
+    {
+        return $this->road;
+    }
+
+    public function setRoad(?Road $road): static
+    {
+        $this->road = $road;
 
         return $this;
     }
