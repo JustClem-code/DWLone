@@ -24,6 +24,9 @@ class DeliveryCompany
     #[ORM\OneToMany(targetEntity: DeliveryPerson::class, mappedBy: 'company', orphanRemoval: true)]
     private Collection $deliveryPeople;
 
+    #[ORM\OneToOne(mappedBy: 'deliverycompany', cascade: ['persist', 'remove'])]
+    private ?DeliveryVan $deliveryVan = null;
+
     public function __construct()
     {
         $this->deliveryPeople = new ArrayCollection();
@@ -72,6 +75,28 @@ class DeliveryCompany
                 $deliveryPerson->setCompany(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getDeliveryVan(): ?DeliveryVan
+    {
+        return $this->deliveryVan;
+    }
+
+    public function setDeliveryVan(?DeliveryVan $deliveryVan): static
+    {
+        // unset the owning side of the relation if necessary
+        if ($deliveryVan === null && $this->deliveryVan !== null) {
+            $this->deliveryVan->setDeliverycompany(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($deliveryVan !== null && $deliveryVan->getDeliverycompany() !== $this) {
+            $deliveryVan->setDeliverycompany($this);
+        }
+
+        $this->deliveryVan = $deliveryVan;
 
         return $this;
     }

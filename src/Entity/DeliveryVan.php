@@ -22,6 +22,9 @@ class DeliveryVan
     #[ORM\Column]
     private ?bool $grounded = null;
 
+    #[ORM\OneToOne(inversedBy: 'deliveryVan', cascade: ['persist', 'remove'])]
+    private ?DeliveryCompany $deliverycompany = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -69,6 +72,18 @@ class DeliveryVan
     public function setGrounded(bool $grounded): static
     {
         $this->grounded = $grounded;
+
+        return $this;
+    }
+
+    public function getDeliverycompany(): ?DeliveryCompany
+    {
+        return $this->deliverycompany;
+    }
+
+    public function setDeliverycompany(?DeliveryCompany $deliverycompany): static
+    {
+        $this->deliverycompany = $deliverycompany;
 
         return $this;
     }
