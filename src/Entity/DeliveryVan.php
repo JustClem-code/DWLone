@@ -19,6 +19,9 @@ class DeliveryVan
     #[ORM\OneToOne(mappedBy: 'DeliveryVan', cascade: ['persist', 'remove'])]
     private ?DeliveryPerson $deliveryPerson = null;
 
+    #[ORM\Column]
+    private ?bool $grounded = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -54,6 +57,18 @@ class DeliveryVan
         }
 
         $this->deliveryPerson = $deliveryPerson;
+
+        return $this;
+    }
+
+    public function isGrounded(): ?bool
+    {
+        return $this->grounded;
+    }
+
+    public function setGrounded(bool $grounded): static
+    {
+        $this->grounded = $grounded;
 
         return $this;
     }
