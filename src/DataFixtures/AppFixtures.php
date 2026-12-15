@@ -9,6 +9,7 @@ use App\Entity\Aisle;
 use App\Entity\Stagging;
 use App\Entity\DeliveryPerson;
 use App\Entity\DeliveryCompany;
+use App\Entity\DeliveryVan;
 use App\Entity\Package;
 use App\Entity\Order;
 use App\Entity\Packaging;
@@ -340,6 +341,32 @@ class AppFixtures extends Fixture
 
 
   //TODO:
+
+  private function vehicleRegistration(): string
+  {
+
+    $number = '0123456789';
+    $letter = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    $part1 = '';
+    for ($i = 0; $i < 2; $i++) {
+      $part1 .= $letter[random_int(0, strlen($letter) - 1)];
+    }
+
+    $part2 = '';
+    for ($i = 0; $i < 3; $i++) {
+      $part2 .= $number[random_int(0, strlen($number) - 1)];
+    }
+
+    $part3 = '';
+    for ($i = 0; $i < 2; $i++) {
+      $part3 .= $letter[random_int(0, strlen($letter) - 1)];
+    }
+
+    return $part1 . $part2 . $part3;
+  }
+
+
   private function generateDeliveryPeople(mixed $manager, $DeliveryCompany): void
   {
     $this->faker = Factory::create();
@@ -359,9 +386,23 @@ class AppFixtures extends Fixture
     }
   }
 
+  private function generateDeliveryVan(mixed $manager,  $deliveryCompany): void
+  {
+    for ($i = 0; $i < 10; $i++) {
+      $deliveryVan = new DeliveryVan();
+      $vehicleRegistration = $this->vehicleRegistration();
+
+      $deliveryVan->setVehicleRegistration($vehicleRegistration);
+      $deliveryVan->setGrounded(false);
+      $deliveryVan->setDeliveryCompany($deliveryCompany);
+
+      $manager->persist($deliveryVan);
+    }
+  }
+
   private function generateDeliveryCompany(mixed $manager): void
   {
-    $companiyNames = ['ATA', 'CNPS', 'Coliwest', 'HTDS', 'RAIZ'];
+    $companiyNames = ['COLW', 'HTDS', 'RAIZ'];
 
     foreach ($companiyNames as $companiyName) {
       $DeliveryCompany = new DeliveryCompany();
@@ -370,6 +411,7 @@ class AppFixtures extends Fixture
       $manager->persist($DeliveryCompany);
 
       $this->generateDeliveryPeople($manager, $DeliveryCompany);
+      $this->generateDeliveryVan($manager, $DeliveryCompany);
     }
   }
 
