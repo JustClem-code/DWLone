@@ -517,7 +517,7 @@ class AppFixtures extends Fixture
     // $this->generateAssociates($manager);
     // $this->generatePackagings($manager);
     // $this->generateOrders($manager);
-    // $this->generateDeliveryCompany($manager);
+    $this->generateDeliveryCompany($manager);
     // $this->generateStaggings($manager);
     // $this->generateAisles($manager);
     // $this->generateBags($manager);

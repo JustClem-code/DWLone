@@ -24,12 +24,16 @@ class DeliveryCompany
     #[ORM\OneToMany(targetEntity: DeliveryPerson::class, mappedBy: 'company', orphanRemoval: true)]
     private Collection $deliveryPeople;
 
-    #[ORM\OneToOne(mappedBy: 'deliverycompany', cascade: ['persist', 'remove'])]
-    private ?DeliveryVan $deliveryVan = null;
+    /**
+     * @var Collection<int, DeliveryVan>
+     */
+    #[ORM\OneToMany(targetEntity: DeliveryVan::class, mappedBy: 'DeliveryCompany')]
+    private Collection $deliveryVans;
 
     public function __construct()
     {
         $this->deliveryPeople = new ArrayCollection();
+        $this->deliveryVans = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -79,25 +83,34 @@ class DeliveryCompany
         return $this;
     }
 
-    public function getDeliveryVan(): ?DeliveryVan
+    /**
+     * @return Collection<int, DeliveryVan>
+     */
+    public function getDeliveryVans(): Collection
     {
-        return $this->deliveryVan;
+        return $this->deliveryVans;
     }
 
-    public function setDeliveryVan(?DeliveryVan $deliveryVan): static
+    public function addDeliveryVan(DeliveryVan $deliveryVan): static
     {
-        // unset the owning side of the relation if necessary
-        if ($deliveryVan === null && $this->deliveryVan !== null) {
-            $this->deliveryVan->setDeliverycompany(null);
+        if (!$this->deliveryVans->contains($deliveryVan)) {
+            $this->deliveryVans->add($deliveryVan);
+            $deliveryVan->setDeliveryCompany($this);
         }
-
-        // set the owning side of the relation if necessary
-        if ($deliveryVan !== null && $deliveryVan->getDeliverycompany() !== $this) {
-            $deliveryVan->setDeliverycompany($this);
-        }
-
-        $this->deliveryVan = $deliveryVan;
 
         return $this;
     }
+
+    public function removeDeliveryVan(DeliveryVan $deliveryVan): static
+    {
+        if ($this->deliveryVans->removeElement($deliveryVan)) {
+            // set the owning side to null (unless already changed)
+            if ($deliveryVan->getDeliveryCompany() === $this) {
+                $deliveryVan->setDeliveryCompany(null);
+            }
+        }
+
+        return $this;
+    }
+
 }

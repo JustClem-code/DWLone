@@ -13,8 +13,8 @@ class DeliveryVan
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?int $vehicleRegistration = null;
+    #[ORM\Column(length: 255)]
+    private ?string $vehicleRegistration = null;
 
     #[ORM\OneToOne(mappedBy: 'DeliveryVan', cascade: ['persist', 'remove'])]
     private ?DeliveryPerson $deliveryPerson = null;
@@ -22,20 +22,20 @@ class DeliveryVan
     #[ORM\Column]
     private ?bool $grounded = null;
 
-    #[ORM\OneToOne(inversedBy: 'deliveryVan', cascade: ['persist', 'remove'])]
-    private ?DeliveryCompany $deliverycompany = null;
+    #[ORM\ManyToOne(inversedBy: 'deliveryVans')]
+    private ?DeliveryCompany $DeliveryCompany = null;
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getVehicleRegistration(): ?int
+    public function getVehicleRegistration(): ?string
     {
         return $this->vehicleRegistration;
     }
 
-    public function setVehicleRegistration(int $vehicleRegistration): static
+    public function setVehicleRegistration(string $vehicleRegistration): static
     {
         $this->vehicleRegistration = $vehicleRegistration;
 
@@ -76,14 +76,14 @@ class DeliveryVan
         return $this;
     }
 
-    public function getDeliverycompany(): ?DeliveryCompany
+    public function getDeliveryCompany(): ?DeliveryCompany
     {
-        return $this->deliverycompany;
+        return $this->DeliveryCompany;
     }
 
-    public function setDeliverycompany(?DeliveryCompany $deliverycompany): static
+    public function setDeliveryCompany(?DeliveryCompany $DeliveryCompany): static
     {
-        $this->deliverycompany = $deliverycompany;
+        $this->DeliveryCompany = $DeliveryCompany;
 
         return $this;
     }
