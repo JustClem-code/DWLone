@@ -62,6 +62,7 @@ const navigations = computed(() => [
   { name: 'Induction', href: '/warehouse/induction', show: isUser.value },
   { name: 'Stow', href: '/warehouse/stow', show: isUser.value },
   { name: 'Picking', href: '/warehouse/picking', show: isUser.value },
+  { name: 'Yard Van', href: '/yard/van', show: isUser.value },
 ])
 
 const currentItem = ref(navigations[0])
