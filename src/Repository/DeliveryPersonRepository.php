@@ -16,6 +16,25 @@ class DeliveryPersonRepository extends ServiceEntityRepository
         parent::__construct($registry, DeliveryPerson::class);
     }
 
+    public function toArray(DeliveryPerson $deliveryPerson): array
+    {
+        return [
+            'id' => $deliveryPerson->getId(),
+            'name' => $deliveryPerson->getUsername(),
+            'company' => $deliveryPerson->getCompany() ? $deliveryPerson->getCompany()->getName() : null,
+            'deliveryVan' => $deliveryPerson->getDeliveryVan() ?  $deliveryPerson->getDeliveryVan()->getVehicleRegistration() : null,
+        ];
+    }
+
+    public function findOneWithoutRoad()
+    {
+        return $this->createQueryBuilder('dp')
+            ->leftJoin('dp.road', 'r')
+            ->where('r.id IS NULL')
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     //    /**
     //     * @return DeliveryPerson[] Returns an array of DeliveryPerson objects
     //     */

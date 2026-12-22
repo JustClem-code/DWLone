@@ -17,7 +17,7 @@ final class YardVanController extends AbstractController
     }
 }
 
-// Create routes to get all delevery
+// Create routes to get all delivrey vans
 
 // attendre que les routes soient crée
 // pour chaque Road, attribuer un livreur qui prendra un van de la flotte de son employeur

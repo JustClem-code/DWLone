@@ -22,6 +22,7 @@ use App\Repository\RoadPartRepository;
 use App\Repository\CartRepository;
 use App\Repository\BagRepository;
 use App\Repository\StaggingRepository;
+use App\Repository\DeliveryPersonRepository;
 
 use App\Service\LocationArrayTransformerService;
 use App\Service\SetPackageLocationService;
@@ -51,6 +52,7 @@ final class DashboardController extends AbstractController
     private CartRepository $cartRepository,
     private BagRepository $bagRepository,
     private StaggingRepository $staggingRepository,
+    private DeliveryPersonRepository $deliveryPersonRepository,
     private EntityManagerInterface $entityManager,
   ) {}
 
@@ -749,5 +751,41 @@ final class DashboardController extends AbstractController
         'impactedLocations' => $impactedLocations
       ]
     );
+  }
+
+  // Yard Vans
+
+  // TESTING
+  #[Route('/getAllroadsWithoutDeliveryPerson', name: 'getAllroadsWithoutDeliveryPerson', methods: ['GET'])]
+  public function getAllroadsWithoutDeliveryPerson(): Response
+  {
+    $roads = $this->roadRepository->findAllWithNoDeliveryPerson();
+
+    return $this->json($this->roadRepository->transformSomeOrderedByName($roads));
+  }
+
+  #[Route('/assignDeliveryPersons', name: 'assign_delivery_persons', methods: ['POST'])]
+  public function assignDeliveryPersons(): Response
+  {
+    $roads = $this->roadRepository->findAllWithNoDeliveryPerson();
+
+    foreach ($roads as $road) {
+      $deliveryPerson = $this->deliveryPersonRepository->findOneWithoutRoad();
+
+      if ($deliveryPerson) {
+        $road->setDeliveryPerson($deliveryPerson);
+      }
+    }
+
+    $this->entityManager->flush();
+
+    return $this->json($this->roadRepository->transformSomeOrderedByName($roads));
+
+    /* return $this->buildDashboardResponse(
+      ['impactedRoadParts'],
+      [
+        'impactedRoadParts' => $roadParts,
+      ]
+    ); */
   }
 }

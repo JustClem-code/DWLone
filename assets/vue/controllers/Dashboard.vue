@@ -33,6 +33,14 @@
       <PickingProcessing />
     </BorderedContent>
 
+    <BorderedContent title="Picking">
+      <PickingProcessing />
+    </BorderedContent>
+
+    <BorderedContent title="Vans">
+      <VansProcessing />
+    </BorderedContent>
+
   </div>
 </template>
 
@@ -44,6 +52,9 @@
 
 // Afficher le plan des stagging avec les emplacements occupés
 
+// Le sequencing peut être fait sans avoir inducté tous les colis, sans même les avoir stow
+// -> il faut mêtre un message d'avertissement pour le user, et un bouton pour lancer le sequencing (avec confirmation)
+// -> mettre une indication du nombre de colis sans bag et sans stow, et du nombre de colis avec bag mais sans stow
 
 // Nettoyage de tous les console.log (oui oui)
 
@@ -66,6 +77,7 @@ import BagsProcessing from './DashboardComponents/BagsProcessing.vue';
 import PickingProcessing from './DashboardComponents/PickingProcessing.vue';
 import TrucksProcessing from './DashboardComponents/TrucksProcessing.vue';
 import ProcessSetting from './DashboardComponents/ProcessSetting.vue';
+import VansProcessing from './DashboardComponents/VansProcessing.vue';
 
 const props = defineProps({
   is_user: Boolean,
