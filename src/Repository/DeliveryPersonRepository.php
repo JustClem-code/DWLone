@@ -26,11 +26,12 @@ class DeliveryPersonRepository extends ServiceEntityRepository
         ];
     }
 
-    public function findOneWithoutRoad()
+    public function findOneWithoutRoad(): ?DeliveryPerson
     {
         return $this->createQueryBuilder('dp')
-            ->leftJoin('dp.road', 'r')
-            ->where('r.id IS NULL')
+            ->where('dp.road IS NULL')
+            ->orderBy('dp.id', 'ASC')
+            ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
     }

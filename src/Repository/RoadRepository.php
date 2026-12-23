@@ -10,7 +10,7 @@ use Doctrine\Persistence\ManagerRegistry;
 
 use App\Repository\BagRepository;
 use App\Repository\RoadPartRepository;
-use App\Repository\DeliverypersonRepository;
+use App\Repository\DeliveryPersonRepository;
 
 /**
  * @extends ServiceEntityRepository<Road>
@@ -21,7 +21,8 @@ class RoadRepository extends ServiceEntityRepository
 
   public function __construct(
     ManagerRegistry $registry,
-    private RoadPartRepository $roadPartRepository
+    private RoadPartRepository $roadPartRepository,
+    private DeliveryPersonRepository $deliveryPersonRepository,
   ) {
     parent::__construct($registry, Road::class);
   }
