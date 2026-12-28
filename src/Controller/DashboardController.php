@@ -775,9 +775,9 @@ final class DashboardController extends AbstractController
       if ($deliveryPerson) {
         $road->setDeliveryPerson($deliveryPerson);
       }
+      $this->entityManager->flush();
     }
 
-    $this->entityManager->flush();
 
     return $this->json($this->roadRepository->transformSomeOrderedByName($roads));
 

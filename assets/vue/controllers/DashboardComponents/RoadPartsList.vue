@@ -7,7 +7,7 @@
           <p>{{ roadPart.road }} #{{ roadPart.number }}</p>
           <BadgeComponent :type="badgeType(roadPart)" :title="badgeTitle(roadPart)" size="sm" />
         </div>
-        <p class="text-sm font-light text-gray-800 dark:text-gray-400">{{ roadPart.truckName }}</p>
+        <p class="text-sm font-light text-gray-800 dark:text-gray-400">{{ roadPart.road }} #{{ roadPart.number }}</p>
       </div>
       <div class="flex items-center gap-2">
         <MinimalToggleMenu :items="menuItems" @select="(item) => handleMenuAction(item, actions)" />
