@@ -4,11 +4,12 @@
     <StatsHeader title="Vans processing" notice="You can see the vans overview" actionTitle="Action on vans"
       @actionClick="sidePanelRef?.toggleSidePanel()" :statistics="pickingStats" />
 
-    <RoadPartsList v-if="allRoadParts" :roadParts="allRoadParts" />
-    <div v-else-if="errorGetAllRoadParts">Error: {{ errorGetAllRoadParts }}</div>
+    <RoadsList v-if="allRoads" :roads="allRoads" />
+    <div v-else-if="errorGetAllRoads">Error: {{ errorGetAllRoads }}</div>
     <div v-else>Loading...</div>
 
-    <SidePanel ref="sidePanelRef" title="Action on vans" notice="You can perform actions on vans" :isLoading="globalLoading">
+    <SidePanel ref="sidePanelRef" title="Action on vans" notice="You can perform actions on vans"
+      :isLoading="globalLoading">
       <div class="flex flex-col gap-2 mb-8">
 
         <RadioForm :options="automaticOptions" v-model="selected" :isLoading="globalLoading"
@@ -30,12 +31,12 @@ import { dashboardStore } from '../../composables/dashboardStore.js';
 
 import SidePanel from '../UI/SidePanel.vue';
 import StatsHeader from './StatsHeader.vue';
-import RoadPartsList from './RoadPartsList.vue';
+import RoadsList from './RoadsList.vue';
 import RadioForm from '../UI/RadioForm.vue';
 
 const { notifier } = useNotification()
 
-const { allRoadParts, errorGetAllRoadParts, updateDashboardData } = dashboardStore();
+const { allRoads, errorGetAllRoads, updateDashboardData } = dashboardStore();
 
 const selected = ref(null)
 
@@ -43,32 +44,30 @@ const sidePanelRef = ref(null)
 
 const globalLoading = ref(null)
 
-const allRoadPartsNumber = computed(() => {
-  return allRoadParts.value ? allRoadParts.value.length : 0
+const allRoadsNumber = computed(() => {
+  return allRoads.value ? allRoads.value.length : 0
 })
 
-const allRoadPartsWithUser = computed(() => {
-  return allRoadParts.value ? allRoadParts.value.filter(r => r.userName).length : 0
+const allRoadsWithDeliveryPerson = computed(() => {
+  return allRoads.value ? allRoads.value.filter(r => r.deliveryPerson).length : 0
 })
 
-const allRoadPartsWithoutUser = computed(() => {
-  return allRoadParts.value ? allRoadParts.value.filter(r => !r.userName).length : 0
+const allRoadsWithoutDeliveryPerson = computed(() => {
+  return allRoads.value ? allRoads.value.filter(r => !r.deliveryPerson).length : 0
 })
 
-const allRoadPartsStagged = computed(() => {
-  return allRoadParts.value ? allRoadParts.value.filter(r => r.stagged).length : 0
-})
+// bags in road in van
 
 const pickingStats = computed(() => [
-  { 'title': 'Number of roads', 'number': `${allRoadPartsNumber.value}` },
-  { 'title': 'In progress', 'number': `${allRoadPartsWithUser.value}` },
+  { 'title': 'Number of roads', 'number': `${allRoadsNumber.value}` },
+  { 'title': 'In progress', 'number': `${allRoadsWithDeliveryPerson.value}` },
   { 'title': 'Picking progress', 'number': `0` },
 ])
 
 
 const automaticOptions = computed(() => [
-  { 'value': 'Assign delivery persons', 'notice': 'Assign delivery persons', 'number': '', 'disabled': allRoadPartsNumber.value === 0 },
-  /* { 'value': 'Delete', 'notice': 'Delete all road parts', 'number': `${allRoadPartsNumber.value}`, 'disabled': allRoadPartsNumber.value === 0 },
+  { 'value': 'Assign delivery persons', 'notice': 'Assign delivery persons', 'number': '', 'disabled': allRoadsNumber.value === 0 },
+  /* { 'value': 'Delete', 'notice': 'Delete all road parts', 'number': `${allRoadsNumber.value}`, 'disabled': allRoadsNumber.value === 0 },
   { 'value': 'Automatic picking', 'notice': 'Automatically pick all road parts', 'number': `${allRoadPartsWithoutUser.value}`, 'disabled': allRoadPartsWithoutUser.value === 0 },
   { 'value': 'Hard reset', 'notice': 'Reset all road parts', 'number': `${allRoadPartsWithUser.value}`, 'disabled': allRoadPartsWithUser.value === 0 }, */
 ])
@@ -76,9 +75,8 @@ const automaticOptions = computed(() => [
 const submitAutomaticForm = () => {
   const actions = {
     'Assign delivery persons': () => assignDeliveryPersons(),
-    'Delete': () => deleteAllRoads(),
-    'Automatic picking': () => automatingPicking(),
-    'Hard reset': () => hardResetPicking(),
+    'Automatic loading': () => automatingLoading(),
+    'Hard reset': () => hardResetLoading(),
   }
 
   const run = actions[selected.value]
@@ -109,63 +107,41 @@ const assignDeliveryPersons = async () => {
     }, 500);
     setTimeout(() => {
       updateDashboardData(data);
-      notifier('success', 'Yard Van', `${allRoadPartsNumber.value} delivery persons assigned`)
+      notifier('success', 'Yard Van', `${allRoadsNumber.value} delivery persons assigned`)
       sidePanelRef.value?.toggleSidePanel()
     }, 1000);
   }
 }
 
-const deleteAllRoads = async () => {
-  globalLoading.value = true;
-
-  const { data, error } = await usePostFetch(`/deleteAllRoads`)
-
-  if (error.value) {
-    setTimeout(() => {
-      notifier('error', 'Picking', `Error deleting roads`)
-      globalLoading.value = false;
-    }, 1000);
-  }
-
-  if (data.value) {
-    setTimeout(() => {
-      globalLoading.value = false;
-    }, 500);
-    setTimeout(() => {
-      updateDashboardData(data);
-      notifier('success', 'Picking', `All roads deleted`)
-      sidePanelRef.value?.toggleSidePanel()
-    }, 1000);
-  }
-}
-
-const automatingPicking = async () => {
+// TODO: Create in php
+const automatingLoading = async () => {
 
   globalLoading.value = true
 
-  const { data, error } = await usePostFetch('/automatingpicking')
+  const { data, error } = await usePostFetch('/automatingloading')
 
   if (error.value) {
-    notifier('error', 'Automatic picking', 'An error occurred')
+    notifier('error', 'Automatic loading', 'An error occurred')
     return
   }
 
   if (data.value) {
     updateDashboardData(data);
-    notifier('success', 'Automatic picking', 'Picking is finished!!!')
+    notifier('success', 'Automatic loading', 'Loading is finished!!!')
     globalLoading.value = false
     sidePanelRef.value?.toggleSidePanel()
   }
 }
 
-const hardResetPicking = async () => {
+// TODO: Create in php
+const hardResetLoading = async () => {
   globalLoading.value = true;
 
-  const { data, error } = await usePostFetch(`/hardResetPicking`)
+  const { data, error } = await usePostFetch(`/hardResetLoading`)
 
   if (error.value) {
     setTimeout(() => {
-      notifier('error', 'Picking', `Error hard reseting`)
+      notifier('error', 'Automatic loading', `Error hard reseting`)
       globalLoading.value = false;
     }, 1000);
   }
@@ -176,29 +152,30 @@ const hardResetPicking = async () => {
     }, 500);
     setTimeout(() => {
       updateDashboardData(data);
-      notifier('success', 'Picking', `All roads reseted`)
+      notifier('success', 'Automatic loading', `All roads reseted`)
       sidePanelRef.value?.toggleSidePanel()
     }, 1000);
   }
 }
 
-const updateRoadParts = (roadPart) => {
-  const index = allRoadParts.value.findIndex(item => item.id === roadPart.id);
+const updateRoads = (road) => {
+  const index = allRoads.value.findIndex(item => item.id === road.id);
 
   if (index !== -1) {
-    allRoadParts.value.splice(index, 1, roadPart);
+    allRoads.value.splice(index, 1, road);
   }
 
 }
 
-const resetRoadpart = async (roadPart) => {
+// TODO: Create in php
+const resetRoad = async (road) => {
   globalLoading.value = true;
 
-  const { data, error } = await usePostFetch(`/resetRoadPart/${roadPart.id}`)
+  const { data, error } = await usePostFetch(`/resetRoad/${road.id}`)
 
   if (error.value) {
     setTimeout(() => {
-      notifier('error', 'Picking  ', `${error.value}`)
+      notifier('error', 'Automatic loading', `${error.value}`)
       globalLoading.value = false;
     }, 1000);
   }
@@ -208,18 +185,18 @@ const resetRoadpart = async (roadPart) => {
       globalLoading.value = false;
     }, 500);
     setTimeout(() => {
-      updateRoadParts(data.value)
-      notifier('success', 'Picking', `The roadpart (Id: ${roadPart.id}) is reseted`)
+      updateRoads(data.value)
+      notifier('success', 'Automatic loading', `The road (Id: ${road.id}) is reseted`)
     }, 1000);
   }
 }
 
-provide('pickingProcessing', { resetRoadpart, globalLoading })
+provide('vansProcessing', { resetRoad, globalLoading })
 
 watch(
-  () => allRoadParts,
+  () => allRoads,
   (val) => {
-    console.log('allRoadParts watch:', val);
+    console.log('allRoads watch:', val);
   },
   { immediate: true, deep: true }
 );

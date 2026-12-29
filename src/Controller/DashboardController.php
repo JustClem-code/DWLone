@@ -756,6 +756,18 @@ final class DashboardController extends AbstractController
   // Yard Vans
 
   // TESTING
+
+  private function allRoads(): array
+  {
+    return $this->roadRepository->transformAllOrderedByName();
+  }
+
+  #[Route('/getAllRoads', name: 'get_all_roads', methods: ['GET'])]
+  public function getAllRoads(): Response
+  {
+    return $this->json($this->allRoads());
+  }
+
   #[Route('/getAllroadsWithoutDeliveryPerson', name: 'getAllroadsWithoutDeliveryPerson', methods: ['GET'])]
   public function getAllroadsWithoutDeliveryPerson(): Response
   {

@@ -9,6 +9,7 @@ const { data: yardTruckStats, error: errorYardTruckStats } = useFetch('/getyardt
 const { data: unloadingStats, error: errorUnloadingStats } = useFetch('/getunloadingstats')
 const { data: allPackagesStats, error: errorPackagesStats } = useFetch('/getPackagesStats')
 const { data: allRoadParts, error: errorGetAllRoadParts } = useFetch('/getAllRoadParts')
+const { data: allRoads, error: errorGetAllRoads } = useFetch('/getAllRoads')
 
 const { updateListElement } = useLogic()
 
@@ -74,6 +75,10 @@ export function dashboardStore() {
       allRoadParts.value = data.value.allRoadParts
     }
 
+    if ('allRoads' in data.value) {
+      allRoads.value = data.value.allRoads
+    }
+
     if ('impactedRoadParts' in data.value) {
       updateRoadPartsData(data);
       console.log('impactedRoadParts', data.value.impactedRoadParts)
@@ -87,6 +92,7 @@ export function dashboardStore() {
     unloadingStats, errorUnloadingStats,
     allPackagesStats, errorPackagesStats,
     allRoadParts, errorGetAllRoadParts,
+    allRoads, errorGetAllRoads,
     updateDashboardData,
     updateProcessData,
     processIsRunning,

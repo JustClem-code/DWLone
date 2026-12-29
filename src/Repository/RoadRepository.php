@@ -60,7 +60,6 @@ class RoadRepository extends ServiceEntityRepository
     return $this->transformEntitiesNoSorting($entities, [$this, 'toArray']);
   }
 
-  // Not used
   public function transformAllOrderedByName(): array
   {
     return $this->transformEntitiesNoSorting($this->findAllOrderedByName(), [$this, 'toArray']);

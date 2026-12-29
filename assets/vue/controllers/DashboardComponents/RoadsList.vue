@@ -1,7 +1,6 @@
 <template>
   <ul role="list" class="divide-y divide-gray-200 dark:divide-gray-700/90">
-    <li v-for="road in roads" :key=road.id @click="setCurrentRoad(road)"
-      class="flex items-center justify-between py-4">
+    <li v-for="road in roads" :key=road.id @click="setCurrentRoad(road)" class="flex items-center justify-between py-4">
       <div>
         <div class="flex items-center gap-4 text-base font-semibold">
           <p>{{ road.road }} #{{ road.number }}</p>
@@ -16,8 +15,7 @@
   </ul>
 
   <DialogComponentSlot ref="infoDialogRef" :hasCloseCross="true">
-    <!-- Create Road Info -->
-    <RoadPartInfo :currentRoad="currentRoad" />
+    <RoadInfo :currentRoad="currentRoad" />
   </DialogComponentSlot>
   <DialogComponentSlot ref="confirmResetDialogRef">
     <ConfirmationComponent question="Are you sure to reset ?" @confirm="resetItem"
@@ -34,13 +32,11 @@ import MinimalToggleMenu from '../UI/MinimalToggleMenu.vue';
 import DialogComponentSlot from '../UI/Modals/DialogComponentSlot.vue';
 import ConfirmationComponent from '../UI/Modals/ConfirmationComponent.vue';
 
-// Create RoadInfo
-import RoadPartInfo from '../DashboardComponents/RoadPartInfo.vue';
+import RoadInfo from './RoadInfo.vue';
 
 const { handleMenuAction } = useLogic()
 
-// create resetRoad from VansProcessing.vue
-const { resetRoadpart, globalLoading } = inject('pickingProcessing')
+const { resetRoad, globalLoading } = inject('vansProcessing')
 
 const props = defineProps({
   roads: Array,
@@ -78,7 +74,7 @@ const badgeTitle = (road) => {
   if (!road.userName) {
     return 'waiting'
   }
- // Change
+  // Change
   return road.stagged ? 'stagged' : 'pending'
 }
 
